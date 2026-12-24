@@ -6,7 +6,7 @@ DISK_THRESHOLD="80"
 
 echo "***SYSTEM HEALTH CHECK***"
 echo "CPU Utilization"
-CPU_IDLE=$(top -bn1 | awk '/Cpu\(s\)/ {print $8}' | tr -d ',')
+CPU_IDLE=$(top -bn1 | awk '/Cpu\(s\)/ {print $8}')
 CPU_USAGE=$(awk -v idle="$CPU_IDLE" 'BEGIN {printf "%.0f", 100-idle}')
 
 echo "CPU usage : ${CPU_USAGE}%"

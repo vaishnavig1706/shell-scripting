@@ -35,5 +35,12 @@ DISK_USAGE=$(df -P / | awk 'NR==2 {print $5}')
 
 echo "Disk usage : ${DISK_USAGE}"
 
+if [ "$DISK_USAGE" -ge "$DISK_THRESHOLD" ]
+then
+	echo "disk utilization is high--warning"
+else
+	echo "disk utilization is normal"
+fi
+
 
 
